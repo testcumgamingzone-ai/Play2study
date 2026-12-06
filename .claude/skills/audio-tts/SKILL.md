@@ -143,23 +143,6 @@ Generates `output_voice_clone.wav` (24kHz mono WAV) in the current working direc
 
 Run the appropriate binary using the full paths to the binaries and model directories. On Linux, prefix with `LD_LIBRARY_PATH={baseDir}/scripts/libtorch/lib:$LD_LIBRARY_PATH`.
 
-### Example: Clone by Speaker Name
-
-If the user says "Say hello world in Trump's voice":
-
-```bash
-# Read the transcript
-REF_TEXT=$(cat {baseDir}/scripts/reference_audio/trump.txt)
-
-# Run voice clone with ICL mode
-{baseDir}/scripts/voice_clone \
-  {baseDir}/scripts/models/Qwen3-TTS-12Hz-0.6B-Base \
-  {baseDir}/scripts/reference_audio/trump.wav \
-  "Hello world" \
-  english \
-  "$REF_TEXT"
-```
-
 ### 4. Return the Output
 
 The output WAV file will be in the current working directory:
