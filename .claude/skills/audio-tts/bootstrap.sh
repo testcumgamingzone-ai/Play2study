@@ -73,22 +73,18 @@ download_release() {
 
     mkdir -p "${SCRIPTS_DIR}"
 
-    # Get download URL from latest release
-    local api_url="https://api.github.com/repos/${REPO}/releases/latest"
-    local download_url
-    download_url=$(curl -sL "$api_url" | grep -o "https://github.com/${REPO}/releases/download/[^\"]*/${zip_name}" | head -1)
-
-    if [ -z "$download_url" ]; then
-        echo "Error: Could not find release asset ${zip_name}" >&2
-        echo "Check https://github.com/${REPO}/releases for available downloads." >&2
-        exit 1
-    fi
+    # Direct link to the latest release asset (no GitHub API call needed)
+    local download_url="https://github.com/${REPO}/releases/latest/download/${zip_name}"
 
     local temp_dir
     temp_dir=$(mktemp -d)
 
     echo "Fetching from: ${download_url}" >&2
-    curl -sL -o "${temp_dir}/${zip_name}" "$download_url"
+    if ! curl -fsSL -o "${temp_dir}/${zip_name}" "$download_url"; then
+        echo "Error: Could not download release asset ${zip_name}" >&2
+        echo "Check https://github.com/${REPO}/releases for available downloads." >&2
+        exit 1
+    fi
 
     echo "Extracting release..." >&2
     unzip -q "${temp_dir}/${zip_name}" -d "${temp_dir}"
